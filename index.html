@@ -1,0 +1,348 @@
+<html>
+  <head>
+    <title>Products</title>
+    <style>
+      body {
+        background-color: white;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .container {
+        width: 1000px;
+        margin: 30px auto;
+        display: flex;
+        gap: 20px;
+      }
+      .productSection {
+        flex: 2;
+        background-color: lightblue;
+        padding: 20px;
+        border-radius: 10px;
+      }
+      .cartSection {
+        flex: 1;
+        background-color: lightcyan;
+        padding: 20px;
+        border-radius: 10px;
+        height: fit-content;
+      }
+      h2 {
+        text-align: center;
+      }
+      .heading {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        align-items: center;
+      }
+      .heading button {
+        justify-self: start;
+      }
+      .heading div {
+        text-align: center;
+      }
+      .product {
+        background-color: white;
+        margin-top: 10px;
+        padding: 20px;
+        border-radius: 10px;
+      }
+      #productLists {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .productimg {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        margin-top: 10px;
+        object-fit: cover;
+      }
+      .price {
+        font-size: 16px;
+        margin-top: 20px;
+      }
+      .product h3 {
+        margin: 0;
+      }
+      .sort-filter {
+        display: flex;
+        gap: 10px;
+      }
+      .sort-box {
+        display: none;
+        background-color: white;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+      .sort-box button {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+        text-align: left;
+      }
+      button {
+        padding: 10px 15px;
+        margin-top: 10px;
+        border-radius: 20px;
+        cursor: pointer;
+        border: none;
+        font-size: 15px;
+      }
+      .add-btn {
+        background-color: green;
+        color: white;
+      }
+      .remove-btn {
+        background-color: red;
+        color: white;
+      }
+      button:hover {
+        background-color: lightslategray;
+      }
+      .cart-items {
+        padding: 20px;
+        background-color: white;
+        margin-top: 20px;
+        border-radius: 10px;
+      }
+      .count {
+        color: black;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="productSection">
+        <h2 class="heading">
+          <div class="sort-filter">
+            <button onclick="toggleSort()">Sort ▼</button>
+            <button onclick="toggleFilter()">Filter</button>
+          </div>
+          <div>
+            Products
+            <span class="count">(<span id="productCount">0</span>)</span>
+          </div>
+        </h2>
+        <div id="sortBox" class="sort-box">
+          <button onclick="sortLowToHigh()">Price -- Low to High</button>
+          <button onclick="sortHighToLow()">Price -- High to Low</button>
+          <button onclick="defaultOrder()">Default Order</button>
+        </div>
+        <div id="categoryBox" style="display: none; margin-bottom: 20px">
+          <button onclick="filterProducts('All')">All</button>
+          <button onclick="filterProducts('Electronics')">Electronics</button>
+          <button onclick="filterProducts('Accessories')">Accessories</button>
+          <button onclick="filterProducts('Shirt')">Shirt</button>
+          <button onclick="filterProducts('Pant')">Pant</button>
+          <button onclick="filterProducts('Shoes')">Shoes</button>
+        </div>
+        <div id="productLists"></div>
+      </div>
+      <div class="cartSection">
+        <h2>
+          Cart
+          <span class="count">(<span id="cartCount">0</span>)</span>
+        </h2>
+        <div id="cartList"></div>
+        <h3>Total Amount:<span id="amount">0</span></h3>
+      </div>
+    </div>
+    <script>
+      const data = [
+        [
+          "Laptop",
+          75000,
+          false,
+          "https://tse1.mm.bing.net/th/id/OIP.MvdyE434LGDCjGYpgrNwqAHaHM?r=0&pid=ImgDet&w=181&h=175&c=7&dpr=1.5&o=7&rm=3",
+          "Electronics",
+        ],
+        [
+          "Keyboard",
+          2000,
+          true,
+          "https://clipart-library.com/images/pc7rnX4ni.jpg",
+          "Electronics",
+        ],
+        [
+          "Mouse",
+          750,
+          false,
+          "https://jooinn.com/images/mouse-1.jpg",
+          "Electronics",
+        ],
+        [
+          "Mobile",
+          175000,
+          true,
+          "https://tse1.explicit.bing.net/th/id/OIP.WubjE99tKwldWtrDUFHdsAHaHa?r=0&pid=ImgDet&w=178&h=178&c=7&dpr=1.5&o=7&rm=3",
+          "Electronics",
+        ],
+        [
+          "Wifi Router",
+          15000,
+          false,
+          "https://media.istockphoto.com/photos/black-wifi-router-picture-id495732397?b=1&k=20&m=495732397&s=170667a&w=0&h=enOgt1-EMpsTIxAflPaNu0TE1UlbwgD-_jcmpBb9qYc=",
+          "Electronics",
+        ],
+        [
+          "Bag",
+          5000,
+          true,
+          "https://tse2.mm.bing.net/th/id/OIP.YORuQd1V1iD60cWS0eztWQHaHa?r=0&pid=ImgDet&w=178&h=178&c=7&dpr=1.5&o=7&rm=3",
+          "Accessories",
+        ],
+        [
+          "power Bank",
+          1700,
+          false,
+          "https://tse4.mm.bing.net/th/id/OIP.LlyXNpVEXqTpjc0UVUFaGQAAAA?r=0&pid=ImgDet&w=178&h=178&c=7&dpr=1.5&o=7&rm=3",
+          "Electronics",
+        ],
+        [
+          "Hoodie",
+          1250,
+          false,
+          "https://i5.walmartimages.com/seo/Men-s-Plaid-Hooded-Shirts-Lightweight-Hooded-Flannel-Shirt-Jacket-Plaid-Shirt-for-Men-Casual-Jackets-Button-Down-Hoodie-Sweatshirt_c1120c9c-1f14-43a9-b69b-9327e9133616.b2151141fee18e780082663ed8188429.jpeg",
+          "Shirt",
+        ],
+        [
+          "Pant",
+          800,
+          false,
+          "https://i.pinimg.com/originals/b7/33/c7/b733c71394686242c45e4807e9a03dad.jpg",
+          "Pant",
+        ],
+        [
+          "Shoes",
+          1700,
+          true,
+          "https://tse3.mm.bing.net/th/id/OIP.hF9r9kCdhuxFMNwGwpSShwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+          "Shoes",
+        ],
+      ];
+      const originalData = [...data];
+      let cartOrder = [];
+      let selectedCategory = "All";
+      for (let i = 0; i < data.length; i++) {
+        if (data[i][2] == true) {
+          cartOrder.push(i);
+        }
+      }
+      function toggleCart(productIdx) {
+        data[productIdx][2] = !data[productIdx][2];
+        if (data[productIdx][2] == true) {
+          cartOrder.push(productIdx);
+        } else {
+          cartOrder = cartOrder.filter((item) => item != productIdx);
+        }
+        render();
+      }
+      function productCountProducts() {
+        let result = 0;
+        for (let i = 0; i < data.length; i++) {
+          if (data[i][2] == false) {
+            result = result + 1;
+          }
+        }
+        return result;
+      }
+      function cartCountProducts() {
+        let result = 0;
+        for (let i = 0; i < data.length; i++) {
+          if (data[i][2] == true) {
+            result = result + 1;
+          }
+        }
+        return result;
+      }
+      function totalAmount() {
+        let total = 0;
+        for (let i = 0; i < data.length; i++) {
+          if (data[i][2] == true) {
+            total = total + data[i][1];
+          }
+        }
+        return total;
+      }
+      function toggleFilter() {
+        let box = document.getElementById("categoryBox");
+        if (box.style.display == "none") {
+          box.style.display = "block";
+        } else {
+          box.style.display = "none";
+        }
+      }
+      function filterProducts(category) {
+        selectedCategory = category;
+        render();
+      }
+      function toggleSort() {
+        let box = document.getElementById("sortBox");
+        if (box.style.display == "none") {
+          box.style.display = "block";
+        } else {
+          box.style.display = "none";
+        }
+      }
+      function sortLowToHigh() {
+        data.sort((a, b) => a[1] - b[1]);
+        render();
+      }
+      function sortHighToLow() {
+        data.sort((a, b) => b[1] - a[1]);
+        render();
+      }
+      function defaultOrder() {
+        data.length = 0;
+        for (let i = 0; i < originalData.length; i++) {
+          data.push(originalData[i]);
+        }
+        render();
+      }
+      function render() {
+        let productHTML = "";
+        for (let i = 0; i < data.length; i++) {
+          if (selectedCategory != "All" && data[i][4] != selectedCategory) {
+            continue;
+          }
+          let buttonText = "";
+          let buttonClass = "";
+          if (data[i][2] == true) {
+            buttonText = "Remove From Cart";
+            buttonClass = "remove-btn";
+          } else {
+            buttonText = "Add To cart";
+            buttonClass = "add-btn";
+          }
+          productHTML =
+            productHTML +
+            `<div class="product">
+              <h3>${data[i][0]}</h3>
+              <img class="productimg" src="${data[i][3]}">
+              <div class="price">Price:${data[i][1]}</div>
+              <button class="${buttonClass}"onclick="toggleCart(${i})">${buttonText}</button>
+            </div>`;
+        }
+        let cartHtml = "";
+        for (let i = 0; i < cartOrder.length; i++) {
+          let idx = cartOrder[i];
+          cartHtml =
+            cartHtml +
+            `<div class="cart-items">
+              <h3>${data[idx][0]}</h3>
+              <img class="productimg" src="${data[idx][3]}">
+              <p>Price:${data[idx][1]}</p>
+            </div>`;
+        }
+        document.getElementById("productLists").innerHTML = productHTML;
+        document.getElementById("cartList").innerHTML = cartHtml;
+        document.getElementById("cartCount").innerHTML = cartCountProducts();
+        document.getElementById("productCount").innerHTML =
+          productCountProducts();
+        document.getElementById("amount").innerHTML = totalAmount();
+      }
+      render();
+    </script>
+  </body>
+</html>
