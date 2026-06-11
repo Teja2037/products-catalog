@@ -1,114 +1,132 @@
-# 🛒 Product Cart Management System
+# Product Cart Management System
 
-A responsive Product Catalog and Shopping Cart web application built using HTML, CSS, and JavaScript. The application allows users to browse products, sort items by price, filter products by category, add/remove items from the cart, and view the total cart amount in real time.
+A responsive Product Catalog and Shopping Cart web application built using HTML, CSS, and JavaScript. The application allows users to browse products, sort items by price, filter products by category, add or remove items from the cart, and view the total cart amount in real time.
 
-## 📌 Features
+## Key Highlights
 
-- Display products in a clean card layout
+- Product Catalog Management
+- Shopping Cart Functionality
+- Category-Based Product Filtering
+- Price Sorting Features
+- Real-Time Cart Updates
+- Dynamic DOM Manipulation
+
+## Repository
+
+GitHub Repository:
+
+```text
+https://github.com/Teja2037/products-catalog
+```
+
+## Features
+
+### Product Management
+
+- Display products in a card layout
+- View product information
+- Display product images, categories, and prices
+- Browse products efficiently
+
+### Shopping Cart
+
 - Add products to cart
 - Remove products from cart
-- Real-time cart item count
-- Real-time total amount calculation
-- Product category filtering
-- Price sorting:
-  - Low to High
-  - High to Low
-  - Default Order
-- Responsive user interface
-- Dynamic DOM manipulation using JavaScript
+- View cart item count
+- Calculate total cart amount in real time
+- Manage shopping cart dynamically
 
-## 🛠️ Technologies Used
+### Product Filtering
+
+- Filter products by category
+- View all products
+- Easy category navigation
+- Dynamic filtering without page refresh
+
+### Product Sorting
+
+- Sort products by price (Low to High)
+- Sort products by price (High to Low)
+- Restore default product order
+- Dynamic sorting updates
+
+## Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript (ES6)
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
-Products/
+product-cart-management-system/
 │
 ├── products.html
+├── README.md
 │
 └── Images/
-    ├── Screenshot 2026-06-06 195951.png
-    └── Screenshot 2026-06-06 200021.png
+    ├── product-listing.png
+    └── shopping-cart.png
 ```
 
-## 🚀 Getting Started
+## How to Run
 
-### Clone the Repository
+1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/product-cart-management-system.git
+git clone https://github.com/Teja2037/products-catalog.git
 ```
 
-### Open the Project
+2. Open `products.html` in any modern web browser.
 
-```bash
-cd product-cart-management-system
-```
+3. Browse available products.
 
-Open:
+4. Filter or sort products as required.
 
-```text
-products.html
-```
+5. Add products to the cart and monitor the total amount dynamically.
 
-in your browser.
-
-No additional installation or dependencies are required.
-
-## 🎯 Functionalities
-
-### Product Management
-- View available products
-- Display product name, image, category, and price
-
-### Cart Operations
-- Add products to cart
-- Remove products from cart
-- View total cart value
-- Track cart item count
-
-### Sorting
-- Sort products by price (Ascending)
-- Sort products by price (Descending)
-- Restore original product order
-
-### Filtering
-- Electronics
-- Accessories
-- Shirt
-- Pant
-- Shoes
-- All Categories
-
-## 📸 Screenshots
+## Screenshots
 
 ### Product Listing
 
-![Product Listing](Images/Screenshot%202026-06-06%20195951.png)
+![Product Listing](Images/product-listing.png)
 
 ### Shopping Cart
 
-![Shopping Cart](Images/Screenshot%202026-06-06%20200021.png)
+![Shopping Cart](Images/shopping-cart.png)
 
-## 🔮 Future Improvements
+## Purpose
 
-- Search functionality
-- Product details page
-- Quantity management
-- Local Storage support
-- Wishlist feature
-- Responsive mobile optimization
-- Checkout page integration
-- Backend and database connectivity
+This project was developed to demonstrate front-end web development skills using HTML, CSS, and JavaScript by implementing a product catalog and shopping cart application that showcases dynamic content rendering, filtering, sorting, event handling, and cart management functionality.
 
-## 👨‍💻 Author
+## Learning Outcomes
+
+- JavaScript Arrays and Objects
+- DOM Manipulation
+- Event Handling
+- Dynamic Content Rendering
+- Product Filtering Techniques
+- Product Sorting Algorithms
+- Shopping Cart Logic
+- Front-End Development Fundamentals
+
+## Future Improvements
+
+- Add search functionality
+- Create product details page
+- Implement quantity management
+- Store cart data using Local Storage
+- Add wishlist functionality
+- Improve mobile responsiveness
+- Integrate checkout page
+- Add backend and database connectivity
+
+## Author
 
 **Malla Venkata Varun Teja**
 
 B.Tech in Computer Science and Engineering
 
-Software Engineering Fresher seeking opportunities in the IT industry to apply and strengthen skills in web development, software engineering, and problem-solving.
+Aspiring Software Engineer actively seeking opportunities in the IT industry to apply and enhance skills in software development, web technologies, and problem-solving while contributing to innovative projects.
+
+GitHub Profile: https://github.com/Teja2037
